@@ -88,8 +88,11 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 }
 
 /* 章节标：与 #screens .card .num 同一套等宽惯例（同字距、同字号），只把颜色压到 muted，
-   避免与卡片的 accent 编号抢注意力。它兼作段落的「第几段」锚点。 */
-.eyebrow {
+   避免与卡片的 accent 编号抢注意力。它兼作段落的「第几段」锚点。
+   必须写 `.section-head p.eyebrow`：system.css 的 `.section-head p` 是 (0,1,1)，
+   单靠 .eyebrow (0,1,0) 会被压成 20px 全墨色，读起来是「第二个标题」。 */
+.eyebrow,
+.section-head p.eyebrow {
   font: 500 var(--t-label)/1.4 var(--font-mono);
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
 }
@@ -269,7 +272,9 @@ footer.closing nav a:hover { color: var(--ink); }
 .theme-toggle svg { width: 16px; height: 16px; }
 /* 手机档导航只剩「名称 + 主按钮 + 菜单」：长文案把按钮推得贴住 logo，短文案只在手机档出场。 */
 .nav-btn-sm { display: none; }
-@media (max-width: 639px) {
+/* 1024–1279 五个导航项 + 语言 + 主题 + 主按钮挤不下长文案：实测 1024 宽时「Download」
+   直接压在「简体中文」上。窄档一律用短文案，把宽度让给导航项。 */
+@media (max-width: 1279px) {
   .nav-btn-lg { display: none; }
   .nav-btn-sm { display: inline; }
 }
