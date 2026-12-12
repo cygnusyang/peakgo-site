@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* 分享卡：与 landing 同一套字与配色，但版式独立（1200x630，社交卡比例）。
+     文案必须与 index.html 首屏一致，改首屏就重跑 tools/make-og-card.mjs。 */
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #0b1114; color: #e7f0f1;
+    font-family: "Archivo", system-ui, sans-serif;
+    display: grid; grid-template-columns: 1fr 330px;
+    gap: 64px; padding: 64px 64px 56px 72px;
+  }
+  .text { display: flex; flex-direction: column; }
+  .label {
+    font: 500 14px/1 "IBM Plex Mono", monospace;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #45d6b0;
+  }
+  h1 { margin-top: 32px; font-size: 62px; line-height: 1.06; font-weight: 500; letter-spacing: -0.032em; }
+  p.sub { margin-top: 28px; font-size: 25px; line-height: 1.42; color: #93a8ac; max-width: 22ch; }
+  .foot {
+    margin-top: auto; padding-top: 22px; border-top: 1px solid rgb(231 240 241 / 0.2);
+    font: 400 17px/1.4 "IBM Plex Mono", monospace; color: #93a8ac;
+  }
+  /* 右列只放机身：高按卡片内高定（630 - 64 - 56 = 510），宽由截图比例算，别用 width:100% 撑出去被裁。 */
+  .shot { display: flex; justify-content: center; }
+  .shot img {
+    height: 510px; width: auto; display: block;
+    border-radius: 30px; border: 1px solid rgb(231 240 241 / 0.2);
+    background: #04080a; box-shadow: 0 28px 64px -28px rgb(0 0 0 / 0.6);
+  }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="label">PeakGo · iPhone</div>
+    <h1>Altitude, pressure,<br>heading and tilt.<br>All on one screen.</h1>
+    <p class="sub">Each number carries its error range and its source.</p>
+    <div class="foot">iOS 17+ · 1 Hz on device · no account · no telemetry</div>
+  </div>
+  <div class="shot"><img src="../assets/dashboard-en.webp" alt=""></div>
+</body>
+</html>
