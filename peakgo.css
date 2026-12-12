@@ -102,13 +102,13 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 .cta-note { color: var(--muted); }
 
 /* ---------------------------------------------------------------- hero
-   左文右图，1024 起生效。窄屏纵向堆叠，首屏仍占满一屏（图跟字走，不硬撑）。
-   首屏是「至少一屏」而不是「正好一屏」：高度写死时，矮视口（1440x620）里 700 高的设备框
-   会顶出 hero 的盒子压住下一段标题——实测顶出 335px。 */
+   左文右图，1024 起生效。窄屏纵向堆叠。首屏不限高：高度写死时，矮视口（1440x620）里 700 高的
+   设备框会顶出 hero 的盒子压住下一段标题；而给一个 100svh 的「下限」同样错——内容只有 988 高，
+   高窗（1554x1247）上多出的 259 全落在图注下方成一条死带，页脚前看不到任何「下面还有」。
+   一段内容的高由内容给，折线附近露出下一段就是「没漏」的证据。 */
 main > .hero.hero--split {
   height: auto;
-  min-height: 100svh;
-  padding-block: calc(var(--nav) + 56px) 72px;
+  padding-block: calc(var(--nav) + 56px) var(--padb);
   display: flex;
   flex-direction: column;
 }
@@ -135,7 +135,6 @@ main > .hero.hero--split > .wrap { flex: 1 0 auto; height: auto; display: flex; 
   .hero--split .hero__lead { max-width: 44ch; }
   .hero--split .hero-shot { margin-top: 0; }
   .hero--split .hero__facts { margin-top: auto; padding-top: var(--s-7); }
-  main > .hero.hero--split { padding-block: calc(var(--nav) + 56px) 72px; }
 }
 @media (max-width: 1023px) {
   .hero--split .hero-shot { margin-top: var(--s-7); }
