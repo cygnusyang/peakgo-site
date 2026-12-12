@@ -160,23 +160,27 @@ html[data-theme="light"] .device > img { box-shadow: 0 28px 56px -30px rgb(12 22
 .honest dd span { display: block; color: var(--muted); font-size: var(--t-small); margin-top: 2px; max-width: 46ch; }
 
 /* ---------------------------------------------------------------- specs
-   规格表：两列发丝线，值用等宽字右对齐——仪表铭牌的做法。 */
-.specs { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
-.specs > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-3); border-top: 1px solid var(--line); }
-.specs > div:last-child { border-bottom: 1px solid var(--line); }
-.specs dt { color: var(--muted); font-size: var(--t-small); min-width: 0; }
-.specs dd { margin: 0; font: 400 var(--t-small)/1.5 var(--font-mono); text-align: right; color: var(--ink); }
-/* 规格段不跟其他段一样左右分栏：十一行铭牌摊成全宽两列，段落先说完再看表。 */
+   规格表：左标签、右值，值左对齐可换行。前面几条是一句话，后几条是多句说明，
+   右对齐会把它们排成锯齿阶梯，所以这里放弃铭牌右对齐，改普通表栏。 */
+.specs { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--s-7);
+  border-top: 1px solid var(--line); }
+.specs > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--s-2) var(--s-6);
+  align-items: baseline; padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.specs dt { color: var(--muted); font-size: var(--t-small); }
+.specs dd { margin: 0; font: 400 var(--t-small)/1.55 var(--font-mono); color: var(--ink); text-align: left; }
+/* 规格段不跟其他段一样左右分栏：说明先说完，再看全宽表。 */
 .specs-body { display: grid; gap: var(--s-5); max-width: 62ch; }
 .specs-body p { color: var(--muted); }
 .specs-body .t-lead { color: var(--ink); }
-.specs { margin-top: var(--s-7); }
 @media (min-width: 1024px) {
-  .specs-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-6) var(--s-8); max-width: none; align-items: start; }
-  /* 十一行摊成一列太长：grid-auto-flow 按列填满再换列，两列各六行以内 */
-  .specs { grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--s-9); }
+  .specs-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-6) var(--s-8);
+    max-width: none; align-items: start; }
+  .specs > div { grid-template-columns: 168px minmax(0, 1fr); }
 }
-@media (max-width: 1023px) { .specs { margin-top: var(--s-6); } }
+@media (max-width: 639px) {
+  .specs { margin-top: var(--s-6); }
+  .specs > div { grid-template-columns: 96px minmax(0, 1fr); }
+}
 
 /* ---------------------------------------------------------------- download / close
    下载入口还没开，按钮保持灰；主行动是「上架时通知我」，走邮件。 */
@@ -206,4 +210,91 @@ footer.closing nav a:hover { color: var(--ink); }
 @media (max-width: 639px) {
   .nav-btn-lg { display: none; }
   .nav-btn-sm { display: inline; }
+}
+
+/* ---------------------------------------------------------------- legal pages
+   六个法务页与落地页共用外壳（同一条导航、同一个页脚、同一套 token）。
+   正文只做一条可读栏：法务文字要的是扫描效率，不是版面表现力。 */
+main.legal { padding-block: calc(var(--nav) + 56px) var(--s-9); }
+main.legal .prose { max-width: 68ch; }
+.prose > h1 { font-size: clamp(30px, 3vw, 40px); line-height: 1.16; letter-spacing: -.02em; margin: 0; }
+.prose .meta { color: var(--muted); font-family: var(--font-mono); font-size: var(--t-small); line-height: 1.5;
+  letter-spacing: .02em; margin: var(--s-3) 0 0; }
+.prose .lead { margin: var(--s-5) 0 var(--s-6); padding-left: var(--s-4); border-left: 2px solid var(--accent);
+  color: var(--ink); }
+.prose h2 { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.3; letter-spacing: -.01em;
+  margin: var(--s-7) 0 var(--s-3); }
+.prose h3 { font-size: var(--t-h3); margin: var(--s-5) 0 var(--s-2); }
+.prose p { margin: 0 0 var(--s-3); }
+.prose p:last-child { margin-bottom: 0; }
+.prose ul { margin: 0 0 var(--s-4); padding-left: 20px; display: grid; gap: var(--s-2); }
+.prose li { line-height: 1.66; }
+.prose li::marker { color: var(--accent); }
+.prose strong { font-weight: 600; }
+.prose code { font-family: var(--font-mono); font-size: .92em; padding: 1px 5px; border-radius: 3px;
+  background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose a:hover { color: var(--ink); }
+.prose table { border-collapse: collapse; width: 100%; margin: var(--s-4) 0 var(--s-5); font-size: var(--t-small); }
+.prose th, .prose td { text-align: left; padding: var(--s-3) var(--s-3) var(--s-3) 0;
+  border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { font-weight: 600; color: var(--muted); font-size: var(--t-label); letter-spacing: .04em; text-transform: uppercase; }
+/* 首列是行标题（项目 / 内容），让它 nowrap 撑开，否则中文两个字会被压成竖排 */
+.prose :is(th, td):first-child { white-space: nowrap; width: 1%; padding-right: var(--s-5); }
+.prose td { font-size: 15px; }
+
+/* 导航上的页名：落地页是单一长页，法务页要能一眼看出自己在哪一页 */
+.nav__logo .logo-legal { color: var(--muted); font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: .16em; text-transform: uppercase; margin-left: var(--s-3); }
+.nav__logo .dotmark { color: var(--accent); }
+footer.legal-foot { padding-block: var(--s-6); border-top: 1px solid var(--line); }
+footer.legal-foot .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+footer.legal-foot a { color: var(--muted); }
+footer.legal-foot a:hover { color: var(--ink); }
+@media (max-width: 639px) {
+  main.legal { padding-block: calc(var(--nav) + 32px) var(--s-8); }
+  .nav__logo .logo-legal { display: none; }
+}
+
+/* 桌面上正文与章节索引并排；索引粘住，长文档滚到中段也知道自己在哪一节 */
+@media (min-width: 1024px) {
+  .legal-grid { display: grid; grid-template-columns: minmax(0, 1fr) 200px;
+    gap: clamp(32px, 3.4vw, 64px); align-items: start; }
+  .legal-grid .prose { max-width: 642px; font-size: 16.5px; }
+  .legal-grid .toc { justify-self: end; width: 200px; }
+  .toc { position: sticky; top: calc(var(--nav) + 24px); font-size: var(--t-small); }
+}
+.toc__title { margin: 0 0 var(--s-3); color: var(--muted); font-family: var(--font-mono);
+  font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase; }
+.toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2);
+  border-left: 1px solid var(--line); }
+.toc li { padding-left: var(--s-3); line-height: 1.4; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { color: var(--accent); }
+@media (max-width: 1023px) { .toc { display: none; } }
+
+/* 支持页的「联系开发者」小牌：与正文区分开，但不做成卡片 */
+.prose .contact { margin: var(--s-5) 0 var(--s-6); padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: var(--r-sm);
+  font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+.prose .contact strong { color: var(--ink); }
+.prose .contact a { color: var(--accent); }
+
+/* 手机档菜单底部：语言与主题并排一行，各给 44px 触摸区。
+   体系默认是「主按钮 + 一行文字」，这里没有主按钮，grid 会把主题按钮甩到单独的左上角。 */
+@media (max-width: 1023px) {
+  .nav.is-open .nav__actions {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+    padding: var(--s-3) var(--gut) calc(var(--s-3) + env(safe-area-inset-bottom));
+  }
+  .nav.is-open .nav__actions > .nav__link {
+    display: inline-flex; align-items: center; height: 44px; padding: 0; font-size: var(--t-body);
+  }
+  .nav.is-open .nav__actions > .nav__link::before { display: none; }
+  .nav.is-open .nav__actions .theme-toggle {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 44px; height: 44px; margin: 0; font-size: 18px; color: var(--ink);
+    border: 1px solid var(--line-strong); border-radius: var(--r-btn);
+  }
 }

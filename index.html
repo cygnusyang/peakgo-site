@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<meta name="description" content="PeakGo is an iPhone instrument: GPS and barometric altitude, live pressure, compass and level on one screen. Every reading carries its accuracy and source, and a missing sensor is stated instead of faked.">
+<meta name="description" content="PeakGo is an outdoor instrument for iPhone and Android: GPS and barometric altitude, live pressure, compass and level on one screen. Every reading carries its accuracy and source, and a missing sensor is stated instead of faked.">
 <meta name="theme-color" content="#0b1114">
 <title>PeakGo — four instruments, one screen, no invented numbers</title>
 <link rel="canonical" href="https://peakgo.cygnusyang.top/">
@@ -38,12 +38,12 @@
   "alternateName": "峰行",
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Altimeter, barometer, compass and spirit level",
-  "operatingSystem": "iOS 17.0 or later",
+  "operatingSystem": "iOS 17.0 or later; Android 13 (API 33) or later",
   "url": "https://peakgo.cygnusyang.top/",
   "description": "An outdoor instrument for iPhone: GPS and barometric altitude, live pressure with a one-hour trend, compass with magnetic and true north, two-axis level and a watermark camera. Every reading carries its accuracy and data source, and missing sensors are stated rather than faked.",
   "inLanguage": ["en", "zh-Hans"],
   "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free when it ships. Pre-release; no public download yet." },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download. Core readings free permanently; an optional yearly support subscription funds development. Pre-release; no public download yet." },
   "featureList": [
     "GPS and barometric altitude with known-point calibration",
     "Live pressure with a one-hour trend curve",
@@ -93,19 +93,19 @@
   <section class="hero hero--split" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text hero__in">
-        <p class="hero__kicker"><span class="dot"></span>Outdoor instrument · iPhone · iOS 17+</p>
+        <p class="hero__kicker"><span class="dot"></span>Outdoor instrument · iPhone &amp; Android</p>
         <h1 id="hero-h">Four instruments.<br>One screen.<br>Nothing made up.</h1>
         <p class="hero__lead">PeakGo puts altitude, barometric pressure, heading and tilt on a single dashboard. Every reading carries its accuracy and its source — and when a sensor is missing or a value cannot be estimated, the card says so instead of printing a number that looks right.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#get">Get the TestFlight link</a>
           <a class="btn btn--secondary" href="#screens">See the screens</a>
         </div>
-        <p class="t-small muted">Pre-release · no account, no ads, no telemetry · free when it ships</p>
+        <p class="t-small muted">Pre-release · no ads, no telemetry · core readings free, forever</p>
         <dl class="hero__facts">
-          <div><dt>Platform</dt><dd>iOS 17+</dd></div>
+          <div><dt>Platform</dt><dd>iOS 17+ · Android 13+</dd></div>
           <div><dt>Refresh</dt><dd>1 Hz, on device</dd></div>
           <div><dt>Accuracy</dt><dd>on every card</dd></div>
-          <div><dt>Account</dt><dd>none</dd></div>
+          <div><dt>Account</dt><dd>not required</dd></div>
         </dl>
       </div>
       <figure class="hero-shot device">
@@ -124,7 +124,7 @@
           <article class="card">
             <span class="num">01 / One screen</span>
             <h3>Two pages, no menus</h3>
-            <p>The dashboard for the numbers, the level for the surface. No tab bar, no account screen, nothing to get lost in at 3,000 m.</p>
+            <p>The dashboard for the numbers, the level for the surface. No tab bar, no account wall, nothing to get lost in at 3,000 m.</p>
           </article>
           <article class="card">
             <span class="num">02 / Calibration</span>
@@ -183,23 +183,23 @@
   <section class="section" id="specs" aria-labelledby="specs-h">
     <div class="wrap">
       <div class="section-head"><h2 id="specs-h">What it is, exactly.</h2>
-      <p>Everything the app does runs on the phone. There is no server to sign into and no network request to make.</p></div>
+      <p>Every reading is computed on the phone. You do not sign in to read a number, and no request leaves the device to produce one.</p></div>
       <div class="specs-body">
         <p class="t-lead">An instrument is a promise about numbers. These are the constraints it keeps.</p>
         <p>PeakGo's own calibration page carries a line worth repeating here: it is an outdoor aid, the readings are for everyday reference, and it is not a professional measurement or navigation instrument. This page does not claim more than the app does.</p>
       </div>
       <dl class="specs">
-        <div><dt>Platform</dt><dd>iOS 17 or later · iPhone</dd></div>
+        <div><dt>Platform</dt><dd>iOS 17+ · Android 13+ (API 33) · same readings on both</dd></div>
         <div><dt>Refresh</dt><dd>1 Hz, on device</dd></div>
         <div><dt>Readings</dt><dd>altitude · pressure · heading · tilt</dd></div>
         <div><dt>Units</dt><dd>m / ft · hPa / inHg / mmHg · ° and ° ′ ″</dd></div>
         <div><dt>Text size</dt><dd>Dynamic Type to accessibility sizes</dd></div>
         <div><dt>Theme</dt><dd>dark by default · full light theme</dd></div>
         <div><dt>Languages</dt><dd>EN · 简中 · 繁中 · JA · KO · DE · FR · IT · ES</dd></div>
-        <div><dt>Network</dt><dd>none — the app makes no internet requests</dd></div>
+        <div><dt>Network</dt><dd>no server — readings are computed on the phone; team voice, when used, travels device to device on the same LAN</dd></div>
         <div><dt>Permissions</dt><dd>location · motion · camera · photo library</dd></div>
         <div><dt>Scope</dt><dd>outdoor aid, not a survey instrument</dd></div>
-        <div><dt>Price</dt><dd>free when it ships</dd></div>
+        <div><dt>Price</dt><dd>free download · core readings free for good · optional yearly support subscription</dd></div>
       </dl>
     </div>
   </section>
@@ -216,7 +216,7 @@
         <a class="btn btn--primary" href="mailto:support@cygnusyang.top?subject=PeakGo%20TestFlight&amp;body=Please%20tell%20me%20when%20the%20first%20PeakGo%20build%20is%20ready%20to%20test." data-track="notify_click" data-track-page="close">Email me the TestFlight link</a>
         <a class="btn btn--secondary" href="privacy.html">Read the privacy page</a>
       </div>
-      <p class="t-small">No account, no ads, no telemetry — and nothing to sign up for before it ships.</p>
+      <p class="t-small">No ads, no telemetry, no sign-up before it ships — an account only exists if you want your subscription to follow you across devices.</p>
     </div>
     <div class="closing__links">
       <div class="grid">

@@ -6,20 +6,31 @@
 <title>PeakGo — page not found</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/app-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/taste/system.css">
+<script src="/theme.js"></script>
 <style>
-  :root { --p-bg:#0b1114; --p-surface:#121b1f; --p-ink:#e7f0f1; --p-muted:#93a8ac;
-          --p-accent:#45d6b0; --p-accent-ink:#04211b; --p-action:#45d6b0; --p-action-ink:#04211b;
-          --font-display:"Archivo",system-ui,sans-serif; --font-text:"Archivo",system-ui,sans-serif;
-          --font-mono:"IBM Plex Mono",ui-monospace,monospace; }
-  body { min-height: 100svh; display: grid; place-items: center; padding: 48px 24px; }
+  :root, html[data-theme="dark"] {
+    --p-bg:#0b1114; --p-surface:#121b1f; --p-ink:#e7f0f1; --p-muted:#93a8ac;
+    --p-accent:#45d6b0; --p-accent-ink:#04211b; --p-action:#45d6b0; --p-action-ink:#04211b;
+  }
+  html[data-theme="light"] {
+    --p-bg:#f4f7f7; --p-surface:#ffffff; --p-ink:#0c1619; --p-muted:#47595d;
+    --p-accent:#0b6a57; --p-accent-ink:#ffffff; --p-action:#0c1619; --p-action-ink:#f7fbfb;
+  }
+  :root {
+    --font-display:"Archivo",system-ui,sans-serif; --font-text:"Archivo",system-ui,sans-serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  body { min-height: 100svh; display: grid; place-items: center; padding: 48px 24px; background: var(--bg); color: var(--ink); }
   main { max-width: 520px; }
   .code { font: 500 13px/1 var(--font-mono); letter-spacing: .18em; color: var(--accent); text-transform: uppercase; }
-  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 16px 0 16px; }
-  p { color: var(--muted); margin: 0 0 28px; }
-  nav { display: flex; gap: 20px; font-size: 15px; }
-  nav a { border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-  nav a:hover { color: var(--accent); }
+  h1 { font-family: var(--font-display); font-size: clamp(32px, 6vw, 48px); line-height: 1.05;
+       letter-spacing: -0.03em; margin: 16px 0 16px; }
+  p { color: var(--muted); margin: 0 0 28px; line-height: 1.6; }
+  nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; }
+  nav a { border-bottom: 1px solid var(--line); padding-bottom: 2px; color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 </style>
 </head>
 <body>
