@@ -43,7 +43,9 @@
   "description": "An outdoor instrument for iPhone: GPS and barometric altitude, live pressure with a one-hour trend, compass with magnetic and true north, two-axis level and a watermark camera. Every reading carries its accuracy and data source, and missing sensors are stated rather than faked.",
   "inLanguage": ["en", "zh-Hans"],
   "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download. Core readings free permanently; an optional yearly support subscription funds development. Pre-release; no public download yet." },
+  "softwareVersion": "1.0.0",
+  "installUrl": "https://apps.apple.com/app/id6833268789",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download on the App Store. Core readings free permanently; an optional yearly support subscription funds development." },
   "featureList": [
     "GPS and barometric altitude with known-point calibration",
     "Live pressure with a one-hour trend curve",
@@ -65,7 +67,7 @@
 <link rel="stylesheet" href="assets/taste/motion/motion.css">
 <link rel="stylesheet" href="assets/taste/layout/layout.css">
 <link rel="stylesheet" href="assets/taste/icons/icon.css">
-<link rel="stylesheet" href="peakgo.css">
+<link rel="stylesheet" href="peakgo.css?v=20261212g">
 <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
 <script src="theme.js"></script>
 </head>
@@ -83,7 +85,7 @@
     <div class="nav__actions">
       <a class="nav__link" href="zh.html" lang="zh-Hans">简体中文</a>
       <button type="button" class="nav__link theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Dark theme">◐</button>
-      <a class="btn btn--primary" href="mailto:support@cygnusyang.top?subject=PeakGo%20TestFlight&amp;body=Please%20tell%20me%20when%20the%20first%20PeakGo%20build%20is%20ready%20to%20test." data-track="notify_click" data-track-page="nav"><span class="nav-btn-lg">Notify me when it ships</span><span class="nav-btn-sm">Notify me</span></a>
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6833268789" rel="noopener" data-track="store_click" data-track-page="nav"><span class="nav-btn-lg">Download on the App Store</span><span class="nav-btn-sm">App Store</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -97,10 +99,11 @@
         <h1 id="hero-h">Four instruments.<br>One screen.<br>Nothing made up.</h1>
         <p class="hero__lead">PeakGo puts altitude, barometric pressure, heading and tilt on a single dashboard. Every reading carries its accuracy and its source — and when a sensor is missing or a value cannot be estimated, the card says so instead of printing a number that looks right.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#get">Notify me when it ships</a>
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6833268789" rel="noopener" data-track="store_click" data-track-page="hero">Get it on the App Store</a>
           <a class="btn btn--secondary" href="#screens">See the screens</a>
         </div>
-        <p class="t-small muted">Pre-release · no ads, no telemetry · core readings free, forever</p>
+        <p class="t-small muted">Version 1.0 · iPhone, iOS 17+ · free · no ads, no telemetry</p>
+        <p class="t-small cta-note">Listed in every App Store region except mainland China.</p>
         <dl class="hero__facts">
           <div><dt>Platform</dt><dd>iOS 17+ · Android 13+</dd></div>
           <div><dt>Refresh</dt><dd>1 Hz, on device</dd></div>
@@ -117,7 +120,7 @@
 
   <section class="section section--split" id="screens" aria-labelledby="screens-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="screens-h">Outdoors you check four things. <span class="muted">Not forty.</span></h2>
+      <div class="section-head"><p class="eyebrow">Screens</p><h2 id="screens-h">Outdoors you check four things. <span class="muted">Not forty.</span></h2>
       <p>Altitude tells you where you stand. Pressure tells you the weather is turning. A heading keeps you on the line. A level keeps the stove flat. The dashboard spends itself on those four; the level page is one tap away.</p></div>
       <div class="split__body"><div class="split__text">
         <div class="grid">
@@ -138,7 +141,7 @@
           </article>
         </div>
       </div><figure class="split__shot device">
-        <img src="assets/level-en.webp" width="660" height="1200" alt="PeakGo level screen: 0.6 degrees, marked leveled, with horizontal and vertical axes" width="660" height="1200" loading="lazy">
+        <img src="assets/level-en.webp" width="660" height="1200" alt="PeakGo level screen: 0.6 degrees, marked leveled, with horizontal and vertical axes" loading="lazy">
         <figcaption class="t-label">Level · 0.6° · leveled · two axes</figcaption>
       </figure></div>
     </div>
@@ -146,7 +149,7 @@
 
   <section class="section section--split" id="accuracy" aria-labelledby="accuracy-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="accuracy-h">Every number says where it came from.</h2>
+      <div class="section-head"><p class="eyebrow">Accuracy</p><h2 id="accuracy-h">Every number says where it came from.</h2>
       <p>A reading without its source is a guess with better typography. The error range and the data source stay on the same card as the value, at the same size, at all times.</p></div>
       <div class="split__body"><div class="split__text">
         <dl class="honest">
@@ -164,7 +167,7 @@
 
   <section class="section section--split" id="calibration" aria-labelledby="calibration-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="calibration-h">Calibration is a measurement, not a nudge.</h2>
+      <div class="section-head"><p class="eyebrow">Calibration</p><h2 id="calibration-h">Calibration is a measurement, not a nudge.</h2>
       <p>Type the elevation of a point you trust and the barometric altitude is offset to match it; the GPS altitude stays its own reading, with its own error. True north appears only with a location fix, and the app says so when there is not one.</p></div>
       <div class="split__body"><div class="split__text">
         <dl class="honest">
@@ -173,8 +176,9 @@
           <div><dt>UNITS</dt><dd><b>Units that follow you</b><span>Metres or feet, hPa, inHg or mmHg, decimal degrees or degrees and minutes.</span></dd></div>
           <div><dt>PHOTO</dt><dd><b>A watermark you can keep</b><span>Shoot with altitude, coordinates and heading burned into the frame. The photo is saved to your library, not uploaded anywhere.</span></dd></div>
         </dl>
+        <p class="t-small muted">After calibration the altitude follows the value you entered and drifts slowly as the weather moves; Reset calibration returns it to system values at any time.</p>
       </div><figure class="split__shot device">
-        <img src="assets/calibration-en.webp" width="660" height="1434" alt="PeakGo calibration screen for anchoring the barometer to a known altitude" loading="lazy">
+        <img src="assets/calibration-en.webp?v=2" width="660" height="1200" alt="PeakGo calibration screen for anchoring the barometer to a known altitude" loading="lazy">
         <figcaption class="t-label">Calibrate altitude · known point</figcaption>
       </figure></div>
     </div>
@@ -182,12 +186,13 @@
 
   <section class="section" id="specs" aria-labelledby="specs-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="specs-h">What it is, exactly.</h2>
+      <div class="section-head"><p class="eyebrow">Specs</p><h2 id="specs-h">What it is, exactly.</h2>
       <p>Every reading is computed on the phone. You do not sign in to read a number, and no request leaves the device to produce one.</p></div>
       <div class="specs-layout">
         <div class="specs-body">
         <p class="t-lead">An instrument is a promise about numbers. These are the constraints it keeps.</p>
         <p>PeakGo's own calibration page carries a line worth repeating here: it is an outdoor aid, the readings are for everyday reference, and it is not a professional measurement or navigation instrument. This page does not claim more than the app does.</p>
+        <a class="link" href="https://apps.apple.com/app/id6833268789" rel="noopener" data-track="store_click" data-track-page="specs">The App Store listing</a>
       </div>
       <dl class="specs">
         <div><dt>Platform</dt><dd>iOS 17+ · Android 13+ (API 33) · same readings on both</dd></div>
@@ -211,14 +216,14 @@
   <div class="wrap">
     <div class="closing__cta">
       <div class="section-head">
-        <h2 id="get-h">Not open yet. It will be.</h2>
-        <p class="t-lead">PeakGo is pre-release. The iOS build goes out through TestFlight first; Android follows as a signed test package. Both store listings wait for the same round of real-device sensor testing. The button stays honest until there is something to install.</p>
+        <h2 id="get-h">Version 1.0 is out. The next one is in progress.</h2>
+        <p class="t-lead">PeakGo 1.0.0 went live on 16 November 2026: iPhone, iOS 17 or later, free, no ads, no telemetry. It is listed in every App Store region except mainland China, where there is no listing yet — Hong Kong and Taiwan have it. Android has nothing to install yet; it follows as a signed test build.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn--primary" href="mailto:support@cygnusyang.top?subject=PeakGo%20TestFlight&amp;body=Please%20tell%20me%20when%20the%20first%20PeakGo%20build%20is%20ready%20to%20test." data-track="notify_click" data-track-page="close">Email me when it ships</a>
+        <a class="btn btn--primary" href="https://apps.apple.com/app/id6833268789" rel="noopener" data-track="store_click" data-track-page="close">Open the App Store page</a>
         <a class="btn btn--secondary" href="privacy.html">Read the privacy page</a>
       </div>
-      <p class="t-small">No ads, no telemetry, no sign-up before it ships — an account only exists if you want your subscription to follow you across devices.</p>
+      <p class="t-small">No ads, no telemetry, no sign-up to install — an account only exists if you want your subscription to follow you across devices.</p>
     </div>
     <div class="closing__links">
       <div class="grid">

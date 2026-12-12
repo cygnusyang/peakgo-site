@@ -52,6 +52,11 @@ html[lang|="zh"] { --display-tracking: 0; --display-tracking-xl: -0.01em; }
 html[lang|="zh"] :is(h1, h2, h3) { line-height: 1.18; }
 /* 中文标题一行九字（含句号）：58px 时右列只剩 8 字，最后一句会掉出一个孤字。 */
 html[lang|="zh"] .hero--split h1 { font-size: clamp(38px, 3.6vw, 52px); }
+/* 手机上 327px 宽只容得下 8 个 38px 的字，第三行「没有一个编的数字。」是九个字，
+   会在「字」前断出孤字。收到 8vw（390 视口 ≈31px）一行排完。 */
+@media (max-width: 639px) {
+  html[lang|="zh"] .hero--split h1 { font-size: clamp(28px, 8vw, 34px); }
+}
 
 /* ---------------------------------------------------------------- rhythm
    一屏一区块是构图习惯，不是契约：内容半屏高时它只在块底留空地。区块各自取高，
@@ -61,6 +66,37 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 @media (max-width: 639px) {
   :root { --padt: 64px; --padb: 40px; }
 }
+
+/* 段与段之间原本只剩 56+88 的空黑，没有任何信号，读起来像「上一块漏了尾巴、下一块漏了开头」。
+   系统（system.css §sections）只给了两条路：换地面，或只用留白。本页调色板里 --p-surface 与
+   背景只差 1.09:1 —— 换地面物理上不可见；而留白在五段上完全等量，等节拍读不出分段。
+   所以补一条段级发丝线：画在 .wrap 上（宽度自动跟随容器），与页脚 legal 那条同族，
+   但用 --line-strong，因为它是「段」级不是「行」级；位置在内容顶（段顶 + --padt），
+   归属下一段而不是悬在两段正中。线只作冗余信号：段本身还有 h2 + aria-labelledby，
+   所以 1.7:1 的对比度不承担「唯一边界」的责任。窄屏单栏不画（会退化成 5 条列表分隔）。 */
+@media (min-width: 1024px) {
+  main > section + section > .wrap,
+  main + footer.closing > .wrap {
+    border-top: 1px solid var(--line-strong);
+    padding-top: var(--s-5);
+  }
+  /* 同一个 alpha 在浅底上损失的相对亮度更多：26% 才与深主题的 1.74:1 视觉等重。 */
+  html[data-theme="light"] main > section + section > .wrap,
+  html[data-theme="light"] main + footer.closing > .wrap {
+    border-top-color: color-mix(in oklab, var(--ink) 26%, transparent);
+  }
+}
+
+/* 章节标：与 #screens .card .num 同一套等宽惯例（同字距、同字号），只把颜色压到 muted，
+   避免与卡片的 accent 编号抢注意力。它兼作段落的「第几段」锚点。 */
+.eyebrow {
+  font: 500 var(--t-label)/1.4 var(--font-mono);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+
+/* 可用性提醒（哪个商店有、哪个没有）：是前提不是错误，所以不用红也不用图标，
+   字号与色阶跟普通小字一致，只比上一行再退一格。 */
+.cta-note { color: var(--muted); }
 
 /* ---------------------------------------------------------------- hero
    左文右图，1024 起生效。窄屏纵向堆叠，首屏仍占满一屏（图跟字走，不硬撑）。
@@ -86,11 +122,12 @@ main > .hero.hero--split > .wrap { flex: 1 0 auto; height: auto; display: flex; 
   .hero--split > .wrap > .hero-text {
     display: grid;
     grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
-    align-items: center;
+    align-items: start;   /* system.css：split 一律顶对齐，字首行与图顶同线，禁止互相居中 */
     column-gap: clamp(32px, 4vw, 72px);
     height: auto;
   }
-  .hero--split .hero__text { align-self: center; }
+  /* 顶对齐后左栏要撑满，末尾那组事实才能用 margin-top:auto 钉到图底 */
+  .hero--split .hero__text { align-self: stretch; }
   .hero--split h1 { font-size: clamp(40px, 4.1vw, 58px); max-width: none; }
   .hero--split .hero__lead { max-width: 44ch; }
   .hero--split .hero-shot { margin-top: 0; }
@@ -99,9 +136,13 @@ main > .hero.hero--split > .wrap { flex: 1 0 auto; height: auto; display: flex; 
 }
 @media (max-width: 1023px) {
   .hero--split .hero-shot { margin-top: var(--s-7); }
+  /* 堆叠后文字块与设备图之间原本是 0 间距（.device 的 margin:0 把一切都抹平了）。 */
+  .section--split .split__shot { margin-top: var(--s-7); }
 }
 @media (max-width: 639px) {
-  .hero--split h1 { font-size: clamp(34px, 9.4vw, 44px); }
+  /* 中文页第三行有九个字（没有一个编的数字。），36px 时一行排不下、会在「字」前断成孤字，
+     收到 8.2vw（390 视口 ≈32px）一行就能排完。 */
+  .hero--split h1 { font-size: clamp(30px, 8.2vw, 36px); }
   .hero__facts { display: none; }
 }
 
@@ -130,14 +171,19 @@ html[data-theme="light"] .device > img { box-shadow: 0 28px 56px -30px rgb(12 22
     align-items: start;
   }
   .section--split .split__text { display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; }
-  .section--split .split__text > .grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .section--split .split__text > .grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: clamp(24px, 3.2vh, 36px); }
   .section--split .split__text > .grid > .card { grid-column: auto; }
   .section--split .split__shot { margin: 0; display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
   /* figure 同时是 .split__shot（flex）和 .device（grid）：两条同优先级，后者写在文件更前面，
      所以必须在 media 里显式再声明一次，否则图片按 flex 靠左、宽度回落到 336。 */
   .section--split .split__shot.device { display: grid; justify-items: center; gap: var(--s-4); }
+  /* 截图一律 336 宽，与首屏同一台机器的同一尺寸。区块高度是这张图定的，
+     所以图宽就是区块高度预算：372 时校准段右栏 840、左栏 435，370px 的空档全靠这一列撑出来；
+     收到 336 后三段的左右差收进 180 以内，「一栏已经完了、另一栏还在写」的感觉才消掉。 */
   .section--split .split__shot .device > img,
-  .section--split .split__shot.device > img { width: min(100%, 372px); }
+  .section--split .split__shot.device > img { width: min(100%, 336px); }
+  /* 头部宽度收到 split 的栏宽，头与身落在同一条左栏线，不再越过 gutter 顶到图边。 */
+  .section--split .section-head { max-width: 560px; }
 }
 
 /* 三张特性卡去盒：一条发丝线代替三个框，读起来是一行编辑内容而不是三块瓷砖。 */
@@ -149,10 +195,18 @@ html[data-theme="light"] .device > img { box-shadow: 0 28px 56px -30px rgb(12 22
   color: var(--accent);
 }
 #screens .card h3 { font-size: var(--t-card); }
+/* 同页两个列表收口要一致：.honest 末行有下边线，三张卡也该有，否则最后一条像被截断。 */
+#screens .split__text .card:last-child { border-bottom: 1px solid var(--line); padding-bottom: var(--s-5); }
 
-/* 诚实清单：每条都是「读数 + 说明」两行，编号用等宽字，和仪表上的刻度同一语气。 */
+/* 末行不留一个词：系统里 .quote 已经在用，正文照搬。 */
+.section-head p, #screens .card p, .honest dd span, .closing__cta p,
+.hero--split .t-small, .cta-note { text-wrap: pretty; }
+
+/* 诚实清单：每条都是「读数 + 说明」两行，编号用等宽字，和仪表上的刻度同一语气。
+   行高随视口抬一档（16 → 22 上下）：左栏多出来的这点高度用来贴住右栏，
+   但不能越过段间距的 1.5 倍——行一旦比段间距还疏，行就被读成段了。 */
 .honest { display: grid; gap: 0; margin: 0; }
-.honest > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-1); padding-block: var(--s-4); border-top: 1px solid var(--line); }
+.honest > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-1); padding-block: clamp(16px, 2.4vh, 26px); border-top: 1px solid var(--line); }
 .honest > div:last-child { border-bottom: 1px solid var(--line); }
 .honest dt { font: 500 var(--t-label)/1.6 var(--font-mono); color: var(--accent); letter-spacing: 0.06em; }
 .honest dd { margin: 0; }
@@ -178,8 +232,10 @@ html[data-theme="light"] .device > img { box-shadow: 0 28px 56px -30px rgb(12 22
   /* 与其他段同一套左右分栏：说明在左，表在右。满幅摊开时长值会顶到右边界，右侧还空 300px。 */
   .specs-layout { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
     gap: clamp(28px, 3.4vw, 64px); align-items: start; }
-  /* 十一行表比左边两段话高 380px：顶对齐会在左下角留一个洞，这里只把说明块居中，表仍顶对齐。 */
-  .specs-body { grid-template-columns: minmax(0, 1fr); max-width: none; align-self: center; }
+  /* 十一行表比左边两段话高 300 多 px：顶对齐后把末尾的入口钉到表格底线，左下角不留悬空洞。 */
+  .specs-body { grid-template-columns: minmax(0, 1fr); max-width: none; align-self: stretch;
+    display: flex; flex-direction: column; }
+  .specs-body > .link { margin-top: auto; align-self: start; }
   .specs { margin-top: 0; }
   .specs > div { grid-template-columns: 128px minmax(0, 1fr); gap: var(--s-2) var(--s-5); }
 }

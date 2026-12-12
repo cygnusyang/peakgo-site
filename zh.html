@@ -39,11 +39,13 @@
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Altimeter, barometer, compass and spirit level",
   "operatingSystem": "iOS 17.0 or later",
-  "url": "https://peakgo.cygnusyang.top/zh",
+  "url": "https://peakgo.cygnusyang.top/zh.html",
   "description": "An outdoor instrument for iPhone: GPS and barometric altitude, live pressure with a one-hour trend, compass with magnetic and true north, two-axis level and a watermark camera. Every reading carries its accuracy and data source, and missing sensors are stated rather than faked.",
   "inLanguage": ["en", "zh-Hans"],
   "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free when it ships. Pre-release; no public download yet." },
+  "softwareVersion": "1.0.0",
+  "installUrl": "https://apps.apple.com/app/id6833268789",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "App Store 免费下载。核心读数永久免费；可选的年度支持订阅用于支撑开发。" },
   "featureList": [
     "GPS and barometric altitude with known-point calibration",
     "Live pressure with a one-hour trend curve",
@@ -65,7 +67,7 @@
 <link rel="stylesheet" href="assets/taste/motion/motion.css">
 <link rel="stylesheet" href="assets/taste/layout/layout.css">
 <link rel="stylesheet" href="assets/taste/icons/icon.css">
-<link rel="stylesheet" href="peakgo.css">
+<link rel="stylesheet" href="peakgo.css?v=20261212g">
 <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
 <script src="theme.js"></script>
 </head>
@@ -83,7 +85,7 @@
     <div class="nav__actions">
       <a class="nav__link" href="./" lang="en">English</a>
       <button type="button" class="nav__link theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Dark theme">◐</button>
-      <a class="btn btn--primary" href="mailto:support@cygnusyang.top?subject=PeakGo%20TestFlight&amp;body=%E8%AF%B7%E5%9C%A8%E7%AC%AC%E4%B8%80%E4%B8%AA%20PeakGo%20%E6%B5%8B%E8%AF%95%E6%9E%84%E5%BB%BA%E5%8F%AF%E7%94%A8%E6%97%B6%E9%80%9A%E7%9F%A5%E6%88%91%E3%80%82" data-track="notify_click" data-track-page="nav"><span class="nav-btn-lg">上架时通知我</span><span class="nav-btn-sm">通知我</span></a>
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6833268789" rel="noopener" data-track="store_click" data-track-page="nav"><span class="nav-btn-lg">前往 App Store</span><span class="nav-btn-sm">App Store</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -97,10 +99,11 @@
         <h1 id="hero-h">四台仪器。<br>一屏。<br>没有一个编的数字。</h1>
         <p class="hero__lead">峰行把海拔、气压、方位与倾角放在同一块仪表盘上。每个读数都带着它的精度与来源；传感器缺失、或某个值估不出来时，卡片直接说明，而不是印一个看起来对的数字。</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#get">上架时通知我</a>
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6833268789" rel="noopener" data-track="store_click" data-track-page="hero">在 App Store 下载</a>
           <a class="btn btn--secondary" href="#screens">看看界面</a>
         </div>
-        <p class="t-small muted">预发布 · 无广告、无遥测 · 核心读数永久免费</p>
+        <p class="t-small muted">1.0 已上架 · iPhone / iOS 17 及以上 · 免费 · 无广告、无遥测</p>
+        <p class="t-small cta-note">中国大陆区 App Store 未上架，其他国家和地区均已上架。</p>
         <dl class="hero__facts">
           <div><dt>平台</dt><dd>iOS 17+ · Android 13+</dd></div>
           <div><dt>刷新</dt><dd>1 Hz · 本机</dd></div>
@@ -117,7 +120,7 @@
 
   <section class="section section--split" id="screens" aria-labelledby="screens-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="screens-h">户外你只看四件事。<span class="muted">不是四十件。</span></h2>
+      <div class="section-head"><p class="eyebrow">界面</p><h2 id="screens-h">户外你只看四件事。<br><span class="muted">不是四十件。</span></h2>
       <p>海拔告诉你站在哪。气压告诉你天气在变。方位让你不偏离路线。水平仪让炉子放平。仪表盘把整块屏都给这四件事，水平仪就在一页之外。</p></div>
       <div class="split__body"><div class="split__text">
         <div class="grid">
@@ -146,7 +149,7 @@
 
   <section class="section section--split" id="accuracy" aria-labelledby="accuracy-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="accuracy-h">每个数都说明它从哪来。</h2>
+      <div class="section-head"><p class="eyebrow">精度</p><h2 id="accuracy-h">每个数都说明它从哪来。</h2>
       <p>没有来源的读数，只是排版更好看的猜测。误差范围与数据来源和数值同在一张卡上，同一个字号，一直在。</p></div>
       <div class="split__body"><div class="split__text">
         <dl class="honest">
@@ -164,7 +167,7 @@
 
   <section class="section section--split" id="calibration" aria-labelledby="calibration-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="calibration-h">校准是一次测量，不是拨数。</h2>
+      <div class="section-head"><p class="eyebrow">校准</p><h2 id="calibration-h">校准是一次测量，<br>不是拨数。</h2>
       <p>输入一个你信得过的高程，气压高度就偏移到它上面；GPS 高度仍是独立读数，带自己的误差。真北只在有定位时出现，没有时开关会说明原因。</p></div>
       <div class="split__body"><div class="split__text">
         <dl class="honest">
@@ -173,8 +176,9 @@
           <div><dt>UNITS</dt><dd><b>单位跟着你</b><span>米或英尺，hPa、inHg 或 mmHg，十进制度或度分。</span></dd></div>
           <div><dt>PHOTO</dt><dd><b>带水印的照片</b><span>拍照时把海拔、坐标与方位烧进画面。照片存进相册，不上传到任何地方。</span></dd></div>
         </dl>
+        <p class="t-small muted">校准之后，海拔跟着你输入的值走，并随天气变化缓慢漂移；任何时候点「重置校准」都回到系统值。</p>
       </div><figure class="split__shot device">
-        <img src="assets/calibration-zh.webp" width="660" height="1434" alt="峰行校准页：把气压计锚定到一个已知海拔" loading="lazy">
+        <img src="assets/calibration-zh.webp?v=2" width="660" height="1200" alt="峰行校准页：把气压计锚定到一个已知海拔" loading="lazy">
         <figcaption class="t-label">校准海拔 · 已知点</figcaption>
       </figure></div>
     </div>
@@ -182,12 +186,13 @@
 
   <section class="section" id="specs" aria-labelledby="specs-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="specs-h">它到底是什么。</h2>
+      <div class="section-head"><p class="eyebrow">规格</p><h2 id="specs-h">它到底是什么。</h2>
       <p>每个读数都在手机上算。想读一个数不需要先登录，读数也不会为了它离开设备。</p></div>
       <div class="specs-layout">
         <div class="specs-body">
         <p class="t-lead">仪器是对数字的一个承诺。下面是它守住的约束。</p>
         <p>峰行自己的校准页上写着一句值得在这里重复的话：它是户外辅助工具，读数供日常参考，不是专业测量或导航仪器。这一页也不会替它多说什么。</p>
+        <a class="link" href="https://apps.apple.com/app/id6833268789" rel="noopener" data-track="store_click" data-track-page="specs">App Store 页面</a>
       </div>
       <dl class="specs">
         <div><dt>平台</dt><dd>iOS 17+ · Android 13+（API 33）· 两端读数同一套规则</dd></div>
@@ -211,14 +216,14 @@
   <div class="wrap">
     <div class="closing__cta">
       <div class="section-head">
-        <h2 id="get-h">还没开放。会开放的。</h2>
-        <p class="t-lead">峰行处于预发布阶段。iOS 版先走 TestFlight，Android 版随后出带签名的测试包。两边的商店页面都要等同一轮真机传感器测试。在确实有东西可装之前，按钮保持诚实。</p>
+        <h2 id="get-h">1.0 已上架。下一个版本在做。</h2>
+        <p class="t-lead">峰行 1.0.0 于 2026 年 11 月 16 日上架：iPhone、iOS 17 及以上、免费、无广告、无遥测。中国大陆区 App Store 没有上架，中国香港、中国台湾以及其他国家和地区均已上架。Android 端暂时还没有可装的包，随后出带签名的测试版。</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn--primary" href="mailto:support@cygnusyang.top?subject=PeakGo%20TestFlight&amp;body=%E8%AF%B7%E5%9C%A8%E7%AC%AC%E4%B8%80%E4%B8%AA%20PeakGo%20%E6%B5%8B%E8%AF%95%E6%9E%84%E5%BB%BA%E5%8F%AF%E7%94%A8%E6%97%B6%E9%80%9A%E7%9F%A5%E6%88%91%E3%80%82" data-track="notify_click" data-track-page="close">上架时邮件通知我</a>
+        <a class="btn btn--primary" href="https://apps.apple.com/app/id6833268789" rel="noopener" data-track="store_click" data-track-page="close">打开 App Store 页面</a>
         <a class="btn btn--secondary" href="privacy-zh.html">读隐私说明</a>
       </div>
-      <p class="t-small">无广告、无遥测，上架前也没有要注册的东西 —— 只有当你想让订阅跟着账号走时，才会出现账号。</p>
+      <p class="t-small">无广告、无遥测，装它不需要注册 —— 只有当你想让订阅跟着账号走时，才会出现账号。</p>
     </div>
     <div class="closing__links">
       <div class="grid">
