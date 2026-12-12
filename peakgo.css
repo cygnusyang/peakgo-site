@@ -173,10 +173,7 @@ html[data-theme="light"] .device > img { box-shadow: 0 28px 56px -30px rgb(12 22
     gap: clamp(28px, 3.4vw, 60px);
     align-items: start;
   }
-  /* 校准段左栏是「四行 + 一句收尾」：把收尾那句钉到栏底，正好落在截图图注那条线上。
-     只有一个子块时这条不起作用（screens / accuracy 不受影响）。
-     align-self:stretch 是前提——列被撑满，space-between 才有余量可分配。 */
-  .section--split .split__text { display: flex; flex-direction: column; align-self: stretch; justify-content: space-between; gap: var(--s-5); min-width: 0; }
+  .section--split .split__text { display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; }
   .section--split .split__text > .grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: clamp(24px, 3.2vh, 36px); }
   .section--split .split__text > .grid > .card { grid-column: auto; }
   .section--split .split__shot { margin: 0; display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
