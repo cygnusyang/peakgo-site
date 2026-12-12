@@ -1,0 +1,209 @@
+/*
+  PeakGo 落地页 —— 页面层。系统层（tokens / 布局 / 组件 / 动效）在 assets/taste/，此处只做三件事：
+  ① 定这套仪器配色与字体；② 把区块节律收紧；③ 首屏与证据段左右分栏。
+  任何新尺寸先进 system.css 的 token，不在这里另开一套。
+*/
+
+/* ---------------------------------------------------------------- palette
+   暗色是默认：定位书要求低光场景（帐篷、日出前）先成立，浅色是完整镜像而不是补丁。 */
+:root,
+html[data-theme="dark"] {
+  --p-bg: #0b1114;
+  --p-surface: #121b1f;
+  --p-ink: #e7f0f1;
+  --p-muted: #93a8ac;
+  --p-accent: #45d6b0;
+  --p-accent-ink: #04211b;
+  --p-action: #45d6b0;
+  --p-action-ink: #04211b;
+  --p-inv-bg: #eef4f4;
+  --p-inv-surface: #ffffff;
+  --p-inv-ink: #0b1114;
+  --p-inv-muted: #47605f;
+  --p-inv-accent: #0c6a57;
+  --p-inv-action: #0b1114;
+  --p-inv-action-ink: #f4f9f9;
+  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-text: "Archivo", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.032em;
+  --display-tracking-xl: -0.04em;
+}
+html[data-theme="light"] {
+  --p-bg: #f4f7f7;
+  --p-surface: #ffffff;
+  --p-ink: #0c1619;
+  --p-muted: #47595d;
+  --p-accent: #0b6a57;
+  --p-accent-ink: #ffffff;
+  --p-action: #0c1619;
+  --p-action-ink: #f7fbfb;
+  --p-inv-bg: #0b1114;
+  --p-inv-surface: #162024;
+  --p-inv-ink: #e7f0f1;
+  --p-inv-muted: #9fb2b6;
+  --p-inv-accent: #45d6b0;
+  --p-inv-action: #45d6b0;
+  --p-inv-action-ink: #04211b;
+}
+/* 汉字在 -0.032em 的字距下会挤在一起：中文页自己一套。 */
+html[lang|="zh"] { --display-tracking: 0; --display-tracking-xl: -0.01em; }
+html[lang|="zh"] :is(h1, h2, h3) { line-height: 1.18; }
+/* 中文标题一行九字（含句号）：58px 时右列只剩 8 字，最后一句会掉出一个孤字。 */
+html[lang|="zh"] .hero--split h1 { font-size: clamp(38px, 3.6vw, 52px); }
+
+/* ---------------------------------------------------------------- rhythm
+   一屏一区块是构图习惯，不是契约：内容半屏高时它只在块底留空地。区块各自取高，
+   节律由内边距给，内边距比系统默认再收一档（120/72 → 88/56）。 */
+:root { --padt: 88px; --padb: 56px; --container: 1160px; }
+main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-height: 0; }
+@media (max-width: 639px) {
+  :root { --padt: 64px; --padb: 40px; }
+}
+
+/* ---------------------------------------------------------------- hero
+   左文右图，1024 起生效。窄屏纵向堆叠，首屏仍占满一屏（图跟字走，不硬撑）。
+   首屏是「至少一屏」而不是「正好一屏」：高度写死时，矮视口（1440x620）里 700 高的设备框
+   会顶出 hero 的盒子压住下一段标题——实测顶出 335px。 */
+main > .hero.hero--split {
+  height: auto;
+  min-height: 100svh;
+  padding-block: calc(var(--nav) + 56px) 72px;
+  display: flex;
+  flex-direction: column;
+}
+main > .hero.hero--split > .wrap { flex: 1 0 auto; height: auto; display: flex; flex-direction: column; }
+.hero--split > .wrap > .hero-text { min-height: 0; height: auto; }
+.hero__text > .hero__kicker + h1 { margin-top: var(--s-4); }
+.hero__text > .t-small:last-child { margin-top: var(--s-4); }
+.hero__facts { margin-top: var(--s-7); }
+/* 四列摊在 44% 的左栏里每列只有 90px：改 2×2，读数与标签各自成行。 */
+.hero--split .hero__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-4); }
+.hero--split .hero__facts > div { grid-column: auto; }
+
+@media (min-width: 1024px) {
+  .hero--split > .wrap > .hero-text {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    align-items: center;
+    column-gap: clamp(32px, 4vw, 72px);
+    height: auto;
+  }
+  .hero--split .hero__text { align-self: center; }
+  .hero--split h1 { font-size: clamp(40px, 4.1vw, 58px); max-width: none; }
+  .hero--split .hero__lead { max-width: 44ch; }
+  .hero--split .hero-shot { margin-top: 0; }
+  .hero--split .hero__facts { margin-top: auto; padding-top: var(--s-7); }
+  main > .hero.hero--split { padding-block: calc(var(--nav) + 56px) 72px; }
+}
+@media (max-width: 1023px) {
+  .hero--split .hero-shot { margin-top: var(--s-7); }
+}
+@media (max-width: 639px) {
+  .hero--split h1 { font-size: clamp(34px, 9.4vw, 44px); }
+  .hero__facts { display: none; }
+}
+
+/* 设备框：截图自己的圆角就是机身圆角，只加 1px 描边与一层柔和落地影。
+   定位书禁止装饰辉光——这里影子是让机器落地，不是发光。 */
+.device { margin: 0; display: grid; justify-items: center; gap: var(--s-4); }
+.device > img {
+  width: min(100%, 336px);
+  height: auto;
+  border-radius: 30px;
+  border: 1px solid var(--line-strong);
+  background: #04080a;
+  box-shadow: 0 28px 64px -28px rgb(0 0 0 / 0.6);
+}
+html[data-theme="light"] .device > img { box-shadow: 0 28px 56px -30px rgb(12 22 25 / 0.35); }
+.device figcaption { font-size: var(--t-small); line-height: 1.5; color: var(--muted); text-align: center; max-width: 38ch; }
+
+/* ---------------------------------------------------------------- section split
+   论证在左、证据在右。截图全宽时一个源像素对一个 CSS 像素（Retina 上只有半个），
+   收到 58% 后同样的源图密度接近翻倍，页面也不再是「标题夹截图」。 */
+@media (min-width: 1024px) {
+  .section--split .split__body {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: clamp(28px, 3.4vw, 60px);
+    align-items: start;
+  }
+  .section--split .split__text { display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; }
+  .section--split .split__text > .grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .section--split .split__text > .grid > .card { grid-column: auto; }
+  .section--split .split__shot { margin: 0; display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+  /* figure 同时是 .split__shot（flex）和 .device（grid）：两条同优先级，后者写在文件更前面，
+     所以必须在 media 里显式再声明一次，否则图片按 flex 靠左、宽度回落到 336。 */
+  .section--split .split__shot.device { display: grid; justify-items: center; gap: var(--s-4); }
+  .section--split .split__shot .device > img,
+  .section--split .split__shot.device > img { width: min(100%, 372px); }
+}
+
+/* 三张特性卡去盒：一条发丝线代替三个框，读起来是一行编辑内容而不是三块瓷砖。 */
+#screens .card { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: var(--s-5) 0 0; gap: var(--s-3); }
+#screens .card .num {
+  font: 500 var(--t-label)/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+#screens .card h3 { font-size: var(--t-card); }
+
+/* 诚实清单：每条都是「读数 + 说明」两行，编号用等宽字，和仪表上的刻度同一语气。 */
+.honest { display: grid; gap: 0; margin: 0; }
+.honest > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-1); padding-block: var(--s-4); border-top: 1px solid var(--line); }
+.honest > div:last-child { border-bottom: 1px solid var(--line); }
+.honest dt { font: 500 var(--t-label)/1.6 var(--font-mono); color: var(--accent); letter-spacing: 0.06em; }
+.honest dd { margin: 0; }
+.honest dd b { display: block; font-weight: 500; font-size: var(--t-body); }
+.honest dd span { display: block; color: var(--muted); font-size: var(--t-small); margin-top: 2px; max-width: 46ch; }
+
+/* ---------------------------------------------------------------- specs
+   规格表：两列发丝线，值用等宽字右对齐——仪表铭牌的做法。 */
+.specs { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
+.specs > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.specs > div:last-child { border-bottom: 1px solid var(--line); }
+.specs dt { color: var(--muted); font-size: var(--t-small); min-width: 0; }
+.specs dd { margin: 0; font: 400 var(--t-small)/1.5 var(--font-mono); text-align: right; color: var(--ink); }
+/* 规格段不跟其他段一样左右分栏：十一行铭牌摊成全宽两列，段落先说完再看表。 */
+.specs-body { display: grid; gap: var(--s-5); max-width: 62ch; }
+.specs-body p { color: var(--muted); }
+.specs-body .t-lead { color: var(--ink); }
+.specs { margin-top: var(--s-7); }
+@media (min-width: 1024px) {
+  .specs-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-6) var(--s-8); max-width: none; align-items: start; }
+  /* 十一行摊成一列太长：grid-auto-flow 按列填满再换列，两列各六行以内 */
+  .specs { grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--s-9); }
+}
+@media (max-width: 1023px) { .specs { margin-top: var(--s-6); } }
+
+/* ---------------------------------------------------------------- download / close
+   下载入口还没开，按钮保持灰；主行动是「上架时通知我」，走邮件。 */
+#get .close-box { display: grid; gap: var(--s-5); max-width: 760px; }
+#get .btn-row { margin-top: var(--s-2); }
+#get .t-small { color: var(--muted); }
+.btn[disabled], .btn[aria-disabled="true"] { background: var(--surface); color: var(--muted); border-color: var(--line); cursor: not-allowed; pointer-events: none; }
+
+/* ---------------------------------------------------------------- footer */
+footer.closing { height: auto; min-height: 0; padding-block: var(--s-9) var(--s-7); }
+footer.closing > .wrap { height: auto; }
+footer.closing nav { display: flex; flex-wrap: wrap; gap: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+footer.closing nav a:hover { color: var(--ink); }
+
+/* ---------------------------------------------------------------- nav
+   system.css 的 nav 是给带卡片的站用的；这里保持一条发丝线，页首不额外加高度。 */
+.nav__logo { font-family: var(--font-display); font-weight: 600; letter-spacing: var(--display-tracking); gap: 0; }
+.nav__logo span { color: var(--accent); }
+.theme-toggle {
+  width: 36px; padding: 0; justify-content: center; background: none; border: 0;
+  color: var(--muted); cursor: pointer;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { background: none; color: var(--ink); }
+.theme-toggle svg { width: 16px; height: 16px; }
+/* 手机档导航只剩「名称 + 主按钮 + 菜单」：长文案把按钮推得贴住 logo，短文案只在手机档出场。 */
+.nav-btn-sm { display: none; }
+@media (max-width: 639px) {
+  .nav-btn-lg { display: none; }
+  .nav-btn-sm { display: inline; }
+}

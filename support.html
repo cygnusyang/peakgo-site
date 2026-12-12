@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PeakGo support: calibration, accuracy, permissions, subscription cancellation and restore, and how to reach the developer.">
+<title>PeakGo — Support</title>
+<link rel="canonical" href="https://peakgo.cygnusyang.top/support.html">
+<link rel="alternate" hreflang="en" href="https://peakgo.cygnusyang.top/support.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://peakgo.cygnusyang.top/support-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://peakgo.cygnusyang.top/support.html">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 760px; padding: 48px 24px 96px;
+         font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin-top: 36px; }
+  .meta { color: #888; font-size: 14px; margin-bottom: 28px; }
+  .lede { border-left: 3px solid rgba(127,127,127,.45); padding: 2px 0 2px 16px; margin: 24px 0; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  a { color: #0b6b5a; }
+  dt { font-weight: 600; margin-top: 18px; }
+  dd { margin: 4px 0 0; }
+  hr { border: 0; border-top: 1px solid rgba(127,127,127,.3); margin: 56px 0; }
+  .nav { font-size: 15px; margin-bottom: 32px; }
+  .nav a { margin-right: 16px; }
+  .contact { border: 1px solid rgba(127,127,127,.35); border-radius: 8px; padding: 16px 18px; margin: 24px 0; }
+</style>
+<script src="theme.js"></script>
+</head>
+<body>
+
+<div class="nav">
+  <a href="index.html">Product</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a class="lang" href="support-zh.html" lang="zh-Hans">中文</a>
+</div>
+
+<h1>PeakGo Support</h1>
+<p class="meta">For iPhone on iOS 17 or later</p>
+
+<p class="lede">PeakGo puts altitude, pressure, compass and level on one dashboard, and labels the uncertainty and source of every reading. Below are the questions we get most; if yours isn't here, just write to us.</p>
+
+<div class="contact">
+<strong>Contact the developer</strong><br>
+Email: <a href="mailto:ruohuyang@163.com">ruohuyang@163.com</a><br>
+Please include your iPhone model, iOS version, app version (shown at the bottom of Settings) and what you observed. We usually reply within 1–3 business days.
+</div>
+
+<h2>Why is altitude off, or why does it show "--"?</h2>
+<p>Altitude has two sources: GPS and the barometer. GPS vertical accuracy is much weaker than horizontal, and barometric altitude depends on a sea-level pressure baseline. The app fuses both and always shows the uncertainty range and source (System Fusion / Calibrated / GPS Coarse) next to the number.</p>
+<p>When signal is poor or no source can give a trustworthy value, it shows "--" rather than inventing a number. That is deliberate: a falsely precise altitude is more dangerous than none.</p>
+
+<h2>How to do Known-Point Calibration</h2>
+<ol>
+  <li>Stand at a place with a known altitude (official benchmark, map contour, airport elevation).</li>
+  <li>Open the pressure detail page and choose Known-Point Calibration, then enter the true altitude.</li>
+  <li>The app derives sea-level pressure and stores the baseline. The source label becomes "Calibrated".</li>
+</ol>
+<p>Calibration is not permanent: weather systems make pressure drift, so recalibrate every few days or when travelling between regions.</p>
+
+<h2>Devices without a barometer</h2>
+<p>Some earlier iPhone models have no barometer. In that case the pressure page states that no trend can be recorded, while altitude still comes from GPS (at lower accuracy). Level and compass are unaffected.</p>
+
+<h2>What if I denied a permission?</h2>
+<ul>
+  <li>Location: iOS Settings → PeakGo → Location → While Using the App. Used for altitude, coordinates and true north.</li>
+  <li>Camera / Photos: used by the watermark camera. Photos are only written to your library; the app never reads it.</li>
+  <li>Motion &amp; Fitness: used for barometer and altimeter data, plus compass tilt compensation.</li>
+</ul>
+<p>Denying any of them leaves the rest of the app usable; the app never strands you on an empty screen.</p>
+
+<h2>Subscription: cancel, restore, free first year</h2>
+<ul>
+  <li><strong>Cancel</strong>: iOS Settings → Apple ID → Subscriptions → PeakGo → Cancel Subscription. Deleting the app does not cancel it.</li>
+  <li><strong>Restore</strong>: tap "Restore Purchases" on the subscription page after reinstalling or switching devices.</li>
+  <li><strong>Refunds</strong>: handled by Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</li>
+  <li><strong>Why no "first year free"?</strong> A free trial can be used only once per Apple ID per subscription group. If your account used it before, the page shows the yearly price instead. That is Apple's rule and the app cannot bypass it.</li>
+</ul>
+<p>Note: altitude, barometer, compass and level are <strong>free permanently</strong> and never stop working without a subscription. The subscription is voluntary support that funds future instruments and themes.</p>
+
+<h2>I changed the language but the UI didn't change</h2>
+<p>After choosing a language in Settings, <strong>reopen the app</strong> for it to take effect (the app does not force-restart itself). Changes to the system language apply on the next launch too.</p>
+
+<h2>Why is there no iPad version?</h2>
+<p>The first release is iPhone-only. Landscape and iPad multi-window layouts have not been verified screen by screen, and shipping untested layouts is worse than not claiming support. iPad users can still install the iPhone-compatible version.</p>
+
+</body>
+</html>
