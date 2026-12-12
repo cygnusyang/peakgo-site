@@ -173,7 +173,10 @@ html[data-theme="light"] .device > img { box-shadow: 0 28px 56px -30px rgb(12 22
     gap: clamp(28px, 3.4vw, 60px);
     align-items: start;
   }
-  .section--split .split__text { display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; }
+  /* 校准段左栏是「四行 + 一句收尾」：把收尾那句钉到栏底，正好落在截图图注那条线上。
+     只有一个子块时这条不起作用（screens / accuracy 不受影响）。
+     align-self:stretch 是前提——列被撑满，space-between 才有余量可分配。 */
+  .section--split .split__text { display: flex; flex-direction: column; align-self: stretch; justify-content: space-between; gap: var(--s-5); min-width: 0; }
   .section--split .split__text > .grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: clamp(24px, 3.2vh, 36px); }
   .section--split .split__text > .grid > .card { grid-column: auto; }
   .section--split .split__shot { margin: 0; display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
@@ -204,6 +207,12 @@ html[data-theme="light"] .device > img { box-shadow: 0 28px 56px -30px rgb(12 22
 /* 末行不留一个词：系统里 .quote 已经在用，正文照搬。 */
 .section-head p, #screens .card p, .honest dd span, .closing__cta p,
 .hero--split .t-small, .cta-note { text-wrap: pretty; }
+
+/* 截图断链兜底：图 404 时 img 会塌成只有 alt 的一行，区块瞬时矮 600 多 px ——
+   正是「像漏了一块」的原症状。写死比例，断图也占住自己的高度。 */
+.section--split .split__shot img { aspect-ratio: 660 / 1200; }
+.section--split .split__shot img[src*="trend"] { aspect-ratio: 660 / 870; }
+.hero-shot img { aspect-ratio: 660 / 1434; }
 
 /* 诚实清单：每条都是「读数 + 说明」两行，编号用等宽字，和仪表上的刻度同一语气。
    行高随视口抬一档（16 → 22 上下）：左栏多出来的这点高度用来贴住右栏，
