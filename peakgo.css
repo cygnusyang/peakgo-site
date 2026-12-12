@@ -175,7 +175,13 @@ html[data-theme="light"] .device > img { box-shadow: 0 28px 56px -30px rgb(12 22
 @media (min-width: 1024px) {
   .specs-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-6) var(--s-8);
     max-width: none; align-items: start; }
-  .specs > div { grid-template-columns: 168px minmax(0, 1fr); }
+  /* 与其他段同一套左右分栏：说明在左，表在右。满幅摊开时长值会顶到右边界，右侧还空 300px。 */
+  .specs-layout { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    gap: clamp(28px, 3.4vw, 64px); align-items: start; }
+  /* 十一行表比左边两段话高 380px：顶对齐会在左下角留一个洞，这里只把说明块居中，表仍顶对齐。 */
+  .specs-body { grid-template-columns: minmax(0, 1fr); max-width: none; align-self: center; }
+  .specs { margin-top: 0; }
+  .specs > div { grid-template-columns: 128px minmax(0, 1fr); gap: var(--s-2) var(--s-5); }
 }
 @media (max-width: 639px) {
   .specs { margin-top: var(--s-6); }
