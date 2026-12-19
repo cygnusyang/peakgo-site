@@ -72,4 +72,13 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://peakgo.cygnusyang.top/zh.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peakgo.cygnusyang.top/"/>
   </url>
+  <url>
+    <loc>https://peakgo.cygnusyang.top/apply</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://peakgo.cygnusyang.top/apply"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://peakgo.cygnusyang.top/apply-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://peakgo.cygnusyang.top/apply"/>
+  </url>
 </urlset>

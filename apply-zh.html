@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PeakGo 峰行 — 获取 App</title>
+<meta name="description" content="PeakGo 已上架 App Store，免费下载。GPS 与气压高度计、实时气压曲线、指南针、水平仪——每个读数都标误差范围与数据来源。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/app-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/taste/system.css">
+<script src="/theme.js"></script>
+<style>
+  :root, html[data-theme="dark"] {
+    --p-bg:#0b1114; --p-surface:#121b1f; --p-ink:#e7f0f1; --p-muted:#93a8ac;
+    --p-accent:#45d6b0; --p-accent-ink:#04211b; --p-action:#45d6b0; --p-action-ink:#04211b;
+  }
+  html[data-theme="light"] {
+    --p-bg:#f4f7f7; --p-surface:#ffffff; --p-ink:#0c1619; --p-muted:#47595d;
+    --p-accent:#0b6a57; --p-accent-ink:#ffffff; --p-action:#0c1619; --p-action-ink:#f7fbfb;
+  }
+  :root {
+    --font-display:"Archivo",system-ui,sans-serif; --font-text:"Archivo",system-ui,sans-serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  body { min-height: 100svh; display: grid; place-items: center; padding: 48px 24px; background: var(--bg); color: var(--ink); }
+  main { max-width: 560px; }
+  .code { font: 500 13px/1 var(--font-mono); letter-spacing: .18em; color: var(--accent); text-transform: uppercase; }
+  h1 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-height: 1.25;
+       letter-spacing: -0.02em; margin: 16px 0 16px; }
+  p { color: var(--muted); margin: 0 0 20px; line-height: 1.8; }
+  ul { margin: 0 0 28px; padding-left: 20px; color: var(--muted); line-height: 1.9; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .btn-primary, .btn-ghost { display: inline-block; padding: 10px 18px; border-radius: 8px; font-size: 15px; text-decoration: none; }
+  .btn-primary { background: var(--accent); color: var(--p-accent-ink); font-weight: 600; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; margin-top: 8px; }
+  nav a { border-bottom: 1px solid var(--line); padding-bottom: 2px; color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <p class="code">PeakGo · App Store</p>
+  <h1>无需申请，App Store 已上架。</h1>
+  <p>PeakGo（峰行）免费下载，核心读数永久免费，可选按年支持订阅用于持续开发。一屏四个读数：高度（GPS + 气压计）、带一小时趋势的实时气压、磁北/真北指南针、双轴水平仪。每个读数都标注误差范围和数据来源；手机缺少的传感器会直接说明，而不是编一个数字填上。</p>
+  <ul>
+    <li>iPhone：iOS 17 及以上</li>
+    <li>Android：Android 13（API 33）及以上</li>
+  </ul>
+  <div class="cta-row">
+    <a class="btn-primary" href="https://apps.apple.com/app/id6833268789" rel="noopener">在 App Store 获取 PeakGo</a>
+    <a class="btn-ghost" href="/zh.html#screens">查看仪表盘</a>
+  </div>
+  <nav><a href="/">English</a><a href="/zh.html">首页</a><a href="/support-zh.html">支持</a></nav>
+</main>
+</body>
+</html>

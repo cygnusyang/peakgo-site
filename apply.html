@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PeakGo — Get the app</title>
+<meta name="description" content="PeakGo is live on the App Store. Free download: GPS and barometric altitude, live pressure, compass and level, each with its error range and source.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/app-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/taste/system.css">
+<script src="/theme.js"></script>
+<style>
+  :root, html[data-theme="dark"] {
+    --p-bg:#0b1114; --p-surface:#121b1f; --p-ink:#e7f0f1; --p-muted:#93a8ac;
+    --p-accent:#45d6b0; --p-accent-ink:#04211b; --p-action:#45d6b0; --p-action-ink:#04211b;
+  }
+  html[data-theme="light"] {
+    --p-bg:#f4f7f7; --p-surface:#ffffff; --p-ink:#0c1619; --p-muted:#47595d;
+    --p-accent:#0b6a57; --p-accent-ink:#ffffff; --p-action:#0c1619; --p-action-ink:#f7fbfb;
+  }
+  :root {
+    --font-display:"Archivo",system-ui,sans-serif; --font-text:"Archivo",system-ui,sans-serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  body { min-height: 100svh; display: grid; place-items: center; padding: 48px 24px; background: var(--bg); color: var(--ink); }
+  main { max-width: 560px; }
+  .code { font: 500 13px/1 var(--font-mono); letter-spacing: .18em; color: var(--accent); text-transform: uppercase; }
+  h1 { font-family: var(--font-display); font-size: clamp(30px, 5.5vw, 44px); line-height: 1.08;
+       letter-spacing: -0.03em; margin: 16px 0 16px; }
+  p { color: var(--muted); margin: 0 0 20px; line-height: 1.6; }
+  ul { margin: 0 0 28px; padding-left: 20px; color: var(--muted); line-height: 1.8; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .btn-primary, .btn-ghost { display: inline-block; padding: 10px 18px; border-radius: 8px; font-size: 15px; text-decoration: none; }
+  .btn-primary { background: var(--accent); color: var(--p-accent-ink); font-weight: 600; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; margin-top: 8px; }
+  nav a { border-bottom: 1px solid var(--line); padding-bottom: 2px; color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <p class="code">PeakGo · App Store</p>
+  <h1>No application needed — it is out on the App Store.</h1>
+  <p>PeakGo is free to download. Core readings stay free permanently; an optional yearly support subscription funds development. Four readings on one screen: altitude (GPS + barometric), live pressure with a one-hour trend, compass with magnetic and true north, and a two-axis level. Every reading carries its error range and its source; a card names the sensor a phone is missing instead of filling in a number.</p>
+  <ul>
+    <li>iPhone: iOS 17 or later</li>
+    <li>Android: Android 13 (API 33) or later</li>
+  </ul>
+  <div class="cta-row">
+    <a class="btn-primary" href="https://apps.apple.com/app/id6833268789" rel="noopener">Get PeakGo on the App Store</a>
+    <a class="btn-ghost" href="/#screens">See the dashboard</a>
+  </div>
+  <nav><a href="/">PeakGo</a><a href="/zh.html" lang="zh-Hans">简体中文</a><a href="/support.html">Support</a></nav>
+</main>
+</body>
+</html>
